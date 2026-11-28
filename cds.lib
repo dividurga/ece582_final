@@ -1,0 +1,2 @@
+INCLUDE /home/nverma/Public/cadence_23.1/gpdk045_v_6_0/cds.lib
+DEFINE ece582 ./ece582
