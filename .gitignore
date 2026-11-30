@@ -1,0 +1,11 @@
+*.cdslck*
+*.lck
+*.log
+*.log.*
+core.*
+.cadence/
+.tmp_*/
+logs_*/
+**/maestro/history/
+**/maestro/results/
+simulation/

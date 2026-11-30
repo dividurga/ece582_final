@@ -37,6 +37,9 @@
 					<output>h
 						<evalType>point</evalType>
 					</output>
+					<output>dB20((VF("/in") / 1e-06))
+						<evalType>point</evalType>
+					</output>
 				</outputs>
 			</test>
 		</tests>
