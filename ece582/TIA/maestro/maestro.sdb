@@ -37,10 +37,13 @@
 					<output>dB20((VF("/out") / 1e-06))
 						<evalType>point</evalType>
 					</output>
+					<output>cross(dB20(abs(((VF("/vop") - VF("/von")) / 1e-06))) (value(dB20(abs(((VF("/vop") - VF("/von")) / 1e-06))) 10000000) - 3) 1 "falling")
+						<evalType>point</evalType>
+					</output>
 				</outputs>
 				<vars>
 					<var>L_val
-						<value>55n</value>
+						<value>53n</value>
 					</var>
 					<var>L_cs
 						<value>4n</value>
