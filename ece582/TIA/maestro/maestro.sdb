@@ -38,6 +38,14 @@
 						<evalType>point</evalType>
 					</output>
 				</outputs>
+				<vars>
+					<var>L_val
+						<value>55n</value>
+					</var>
+					<var>L_cs
+						<value>4n</value>
+					</var>
+				</vars>
 			</test>
 		</tests>
 		<extensions>
