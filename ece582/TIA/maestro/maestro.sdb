@@ -85,16 +85,90 @@
 					</option>
 				</tooloptions>
 				<outputs>
-					<output>Gain
+					<output>Gain_db
+						<evalType>point</evalType>
+					</output>
+					<output>Gain_ohms
 						<evalType>point</evalType>
 					</output>
 					<output>Rin
 						<evalType>point</evalType>
 					</output>
+					<output>Areg
+						<evalType>point</evalType>
+					</output>
+					<output>Areg_phase
+						<evalType>point</evalType>
+					</output>
 					<output>Bandwidth
 						<evalType>point</evalType>
 					</output>
+					<output>gm0
+						<evalType>point</evalType>
+					</output>
+					<output>gm6
+						<evalType>point</evalType>
+					</output>
+					<output>ro5
+						<evalType>point</evalType>
+					</output>
+					<output>ID0
+						<evalType>point</evalType>
+					</output>
+					<output>ID6
+						<evalType>point</evalType>
+					</output>
+					<output>(OP("/NM0" "vds") - OP("/NM0" "vdsat"))
+						<evalType>point</evalType>
+					</output>
+					<output>(OP("/NM6" "vds") - OP("/NM6" "vdsat"))
+						<evalType>point</evalType>
+					</output>
+					<output>(OP("/NM8" "vds") - OP("/NM8" "vdsat"))
+						<evalType>point</evalType>
+					</output>
+					<output>(OP("/NM2" "vds") - OP("/NM2" "vdsat"))
+						<evalType>point</evalType>
+					</output>
+					<output>Peaking_db
+						<evalType>point</evalType>
+					</output>
+					<output>(OP("/NM5" "vds") - OP("/NM5" "vdsat"))
+						<evalType>point</evalType>
+					</output>
+					<output>(1.2 * (OP("/NM0" "id") + OP("/NM6" "id") + OP("/NM2" "id")))
+						<evalType>point</evalType>
+					</output>
 				</outputs>
+				<vars>
+					<var>Lpeak
+						<value>100p</value>
+					</var>
+					<var>Rbias
+						<value>700</value>
+					</var>
+					<var>Rout
+						<value>200</value>
+					</var>
+					<var>Rreg
+						<value>625</value>
+					</var>
+					<var>W0
+						<value>25u</value>
+					</var>
+					<var>W2
+						<value>20u</value>
+					</var>
+					<var>W6
+						<value>80u</value>
+					</var>
+					<var>W8
+						<value>5u</value>
+					</var>
+					<var>W5
+						<value>20u</value>
+					</var>
+				</vars>
 			</test>
 			<test enabled="1">CS_Gain
 				<tool>ADE</tool>
@@ -141,6 +215,11 @@
 						<value>active</value>
 					</option>
 				</tooloptions>
+				<vars>
+					<var>L_val
+						<value></value>
+					</var>
+				</vars>
 			</test>
 		</tests>
 		<extensions>
@@ -157,6 +236,8 @@
 			<test netlist="0" netlistscope="all">ece582_CS_1</test>
 			<test netlist="0" netlistscope="all">ece582_diff_out_prep_1</test>
 			<test netlist="0" netlistscope="all">Input_RGC</test>
+			<test netlist="0" netlistscope="all">diff_output_stage</test>
+			<test netlist="0" netlistscope="all">CS_Gain</test>
 		</checksasserts>
 		<plottingoptions>
 			<plottingoption>waveformtemplate
@@ -224,12 +305,30 @@
 				<target></target>
 				<tol></tol>
 			</spec>
-			<spec>Input_RGC.Gain
+			<spec>Input_RGC.Gain_db
 				<testname>Input_RGC</testname>
-				<resname>Gain</resname>
+				<resname>Gain_db</resname>
 				<specType>gt</specType>
-				<min>70</min>
+				<min>58</min>
 				<max></max>
+				<target></target>
+				<tol></tol>
+			</spec>
+			<spec>Input_RGC.Gain_ohms
+				<testname>Input_RGC</testname>
+				<resname>Gain_ohms</resname>
+				<specType>gt</specType>
+				<min>1k</min>
+				<max></max>
+				<target></target>
+				<tol></tol>
+			</spec>
+			<spec>Input_RGC.Rin
+				<testname>Input_RGC</testname>
+				<resname>Rin</resname>
+				<specType>lt</specType>
+				<min></min>
+				<max>63</max>
 				<target></target>
 				<tol></tol>
 			</spec>
@@ -242,8 +341,33 @@
 				<target></target>
 				<tol></tol>
 			</spec>
+			<spec>Input_RGC.Peaking_db
+				<testname>Input_RGC</testname>
+				<resname>Peaking_db</resname>
+				<specType>lt</specType>
+				<min></min>
+				<max>1</max>
+				<target></target>
+				<tol></tol>
+			</spec>
+			<spec>Input_RGC.(1.2 * (OP("/NM0" "id") + OP("/NM6" "id") + OP("/NM2" "id")))
+				<testname>Input_RGC</testname>
+				<resname>(1.2 * (OP("/NM0" "id") + OP("/NM6" "id") + OP("/NM2" "id")))</resname>
+				<specType>lt</specType>
+				<min></min>
+				<max>50m</max>
+				<target></target>
+				<tol></tol>
+			</spec>
 		</specs>
-		<disabledtests></disabledtests>
+		<disabledtests>
+			<test>Input_RGC</test>
+			<test>CS_Gain</test>
+			<test>diff_output_stage</test>
+		</disabledtests>
+		<incrementalsimulationoptions>
+			<incrementalSimulation>0</incrementalSimulation>
+		</incrementalsimulationoptions>
 	</active>
 	<history>History
 	</history>
