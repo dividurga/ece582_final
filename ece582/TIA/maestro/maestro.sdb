@@ -49,16 +49,34 @@
 					<output>Rin
 						<evalType>point</evalType>
 					</output>
+					<output>RGC_gain
+						<evalType>point</evalType>
+					</output>
+					<output>CS1_gain
+						<evalType>point</evalType>
+					</output>
+					<output>CS2_gain
+						<evalType>point</evalType>
+					</output>
+					<output>Diff)gain
+						<evalType>point</evalType>
+					</output>
+					<output>Total gain
+						<evalType>point</evalType>
+					</output>
+					<output>VS("/v1")
+						<evalType>point</evalType>
+					</output>
+					<output>VS("/v2")
+						<evalType>point</evalType>
+					</output>
+					<output>VS("/v3")
+						<evalType>point</evalType>
+					</output>
 				</outputs>
 				<vars>
-					<var>L_val
-						<value>53n</value>
-					</var>
 					<var>L_cs
-						<value>4n</value>
-					</var>
-					<var>Rf
-						<value>1k, 2k, 3k, 4k, 5k, 6k</value>
+						<value>100p</value>
 					</var>
 				</vars>
 			</test>
@@ -139,6 +157,9 @@
 					<output>(1.2 * (OP("/NM0" "id") + OP("/NM6" "id") + OP("/NM2" "id")))
 						<evalType>point</evalType>
 					</output>
+					<output>VS("/out")
+						<evalType>point</evalType>
+					</output>
 				</outputs>
 				<vars>
 					<var>Lpeak
@@ -174,7 +195,7 @@
 				<tool>ADE</tool>
 				<tooloptions>
 					<option>cell
-						<value>CS</value>
+						<value>CS_tb</value>
 					</option>
 					<option>lib
 						<value>ece582</value>
@@ -192,6 +213,46 @@
 						<value>active</value>
 					</option>
 				</tooloptions>
+				<vars>
+					<var>L_cs
+						<value>100p</value>
+					</var>
+					<var>Rcs
+						<value>450:25:650</value>
+					</var>
+					<var>W_cs1
+						<value>20u</value>
+					</var>
+				</vars>
+				<outputs>
+					<output>DC Output
+						<evalType>point</evalType>
+					</output>
+					<output>Gain voltage
+						<evalType>point</evalType>
+					</output>
+					<output>Gain db
+						<evalType>point</evalType>
+					</output>
+					<output>gm
+						<evalType>point</evalType>
+					</output>
+					<output>ro
+						<evalType>point</evalType>
+					</output>
+					<output>ID
+						<evalType>point</evalType>
+					</output>
+					<output>Sat margin
+						<evalType>point</evalType>
+					</output>
+					<output>BW
+						<evalType>point</evalType>
+					</output>
+					<output>Peaking
+						<evalType>point</evalType>
+					</output>
+				</outputs>
 			</test>
 			<test enabled="1">diff_output_stage
 				<tool>ADE</tool>
@@ -221,6 +282,54 @@
 					</var>
 				</vars>
 			</test>
+			<test enabled="1">ece582_CS_2_1
+				<tool>ADE</tool>
+				<tooloptions>
+					<option>cell
+						<value>CS_2_tb</value>
+					</option>
+					<option>lib
+						<value>ece582</value>
+					</option>
+					<option>sim
+						<value>spectre</value>
+					</option>
+					<option>view
+						<value>schematic</value>
+					</option>
+					<option>path
+						<value>$AXL_SETUPDB_DIR</value>
+					</option>
+					<option>state
+						<value>active</value>
+					</option>
+				</tooloptions>
+				<outputs>
+					<output>Gain_voltage
+						<evalType>point</evalType>
+					</output>
+					<output>Gain_db
+						<evalType>point</evalType>
+					</output>
+					<output>gm
+						<evalType>point</evalType>
+					</output>
+					<output>ro
+						<evalType>point</evalType>
+					</output>
+					<output>drain current
+						<evalType>point</evalType>
+					</output>
+					<output>saturation margin
+						<evalType>point</evalType>
+					</output>
+				</outputs>
+				<vars>
+					<var>vbias
+						<value>400m:25m:750m</value>
+					</var>
+				</vars>
+			</test>
 		</tests>
 		<extensions>
 			<extension>Parasitics
@@ -238,6 +347,7 @@
 			<test netlist="0" netlistscope="all">Input_RGC</test>
 			<test netlist="0" netlistscope="all">diff_output_stage</test>
 			<test netlist="0" netlistscope="all">CS_Gain</test>
+			<test netlist="0" netlistscope="all">ece582_CS_2_1</test>
 		</checksasserts>
 		<plottingoptions>
 			<plottingoption>waveformtemplate
