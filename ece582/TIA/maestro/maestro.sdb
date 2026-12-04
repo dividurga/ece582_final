@@ -73,12 +73,20 @@
 					<output>VS("/v3")
 						<evalType>point</evalType>
 					</output>
+					<output>buffer_gain
+						<evalType>point</evalType>
+					</output>
+					<output>RGC_BW
+						<evalType>point</evalType>
+					</output>
+					<output>CS3_gain
+						<evalType>point</evalType>
+					</output>
+					<output>BW_I
+						<evalType>point</evalType>
+					</output>
 				</outputs>
-				<vars>
-					<var>L_cs
-						<value>100p</value>
-					</var>
-				</vars>
+				<vars></vars>
 			</test>
 			<test enabled="1">Input_RGC
 				<tool>ADE</tool>
@@ -401,7 +409,7 @@
 				<testname>ece582_TIA_1</testname>
 				<resname>Gain</resname>
 				<specType>gt</specType>
-				<min>70</min>
+				<min>73</min>
 				<max></max>
 				<target></target>
 				<tol></tol>
@@ -466,6 +474,15 @@
 				<specType>lt</specType>
 				<min></min>
 				<max>50m</max>
+				<target></target>
+				<tol></tol>
+			</spec>
+			<spec>ece582_TIA_1.Total gain
+				<testname>ece582_TIA_1</testname>
+				<resname>Total gain</resname>
+				<specType>gt</specType>
+				<min>5k</min>
+				<max></max>
 				<target></target>
 				<tol></tol>
 			</spec>
